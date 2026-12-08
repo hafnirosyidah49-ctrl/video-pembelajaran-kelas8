@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Belajar Kelas 8 SMP — Video Pembelajaran & Kuis Interaktif</title>
+  <style>
+    :root {
+      --yellow-light: #FFFDF0;
+      --yellow-soft: #FFF5C0;
+      --yellow-warm: #FFE985;
+      --card-bg: #FFFFFF;
+      --burgundy-dark: #4A081D;
+      --burgundy: #7A0C2E;
+      --burgundy-mid: #9E1946;
+      --pink-hot: #FF3B6B;
+      --pink-main: #FF6B8B;
+      --pink-soft: #FFD6E0;
+      --pink-tint: #FFF0F4;
+      --text-main: #350614;
+      --text-sub: #693445;
+      --success-bg: #DCFCE7;
+      --success-border: #16A34A;
+      --success-text: #14532D;
+      --error-bg: #FFE4E6;
+      --error-border: #E11D48;
+      --error-text: #881337;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-main: 0 16px 34px -14px rgba(74, 8, 29, 0.22);
+      --shadow-pop: 0 22px 42px -12px rgba(122, 12, 46, 0.30);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255, 107, 139, 0.20), transparent 34%),
+        radial-gradient(circle at 90% 15%, rgba(122, 12, 46, 0.12), transparent 38%),
+        linear-gradient(180deg, var(--yellow-light) 0%, var(--yellow-soft) 55%, var(--yellow-warm) 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 245, 192, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(122, 12, 46, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--burgundy-dark);
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--burgundy), var(--pink-hot));
+      color: #FFFDF0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 18px -6px rgba(122, 12, 46, 0.5);
+    }
+
+    .brand-title strong {
+      display: block;
+      font-size: 1.04rem;
+      line-height: 1.2;
+      color: var(--burgundy-dark);
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* Main Mode Tabs (Burgundy & Pink) */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      background: var(--pink-soft);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(122, 12, 46, 0.18);
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab:hover {
+      background: rgba(255, 59, 107, 0.15);
+      color: var(--burgundy);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--burgundy), var(--pink-hot));
+      color: #ffffff;
+      box-shadow: 0 6px 16px -5px rgba(122, 12, 46, 0.45);
+    }
+
+    /* Page Container */
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 84px;
+    }
+
+    /* Opening Section: Tujuan, Arahan & Panduan */
+    .opening-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 2px solid rgba(122, 12, 46, 0.16);
+      box-shadow: var(--shadow-main);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .opening-hero {
+      background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 52%, var(--pink-hot) 100%);
+      color: #ffffff;
+      padding: 36px 34px 32px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 245, 192, 0.22);
+      border: 1px solid rgba(255, 245, 192, 0.5);
+      color: #FFF5C0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .opening-hero h1 {
+      font-size: clamp(1.6rem, 3.3vw, 2.28rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .opening-hero p {
+      color: var(--pink-soft);
+      font-size: 1rem;
+      max-width: 72ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-light-yellow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF5C0;
+      color: var(--burgundy-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: 13px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-light-yellow:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-pink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 214, 224, 0.6);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-outline-pink:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      padding: 28px 30px 30px;
+      background: #FFFDF7;
+    }
+
+    .guide-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1.5px solid var(--pink-soft);
+      box-shadow: 0 8px 20px -12px rgba(122, 12, 46, 0.15);
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .guide-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .g-tujuan { background: var(--burgundy); color: #FFF5C0; }
+    .g-arahan { background: var(--pink-hot); color: #ffffff; }
+    .g-panduan { background: var(--pink-soft); color: var(--burgundy); border: 1px solid rgba(122, 12, 46, 0.2); }
+
+    .guide-box h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--burgundy-dark);
+    }
+
+    .guide-box p, .guide-box li {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .guide-box ul, .guide-box ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Section Titles */
+    .sec-head {
+      margin-bottom: 18px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--burgundy-dark);
+    }
+
+    .sec-head p {
+      font-size: 0.94rem;
+      color: var(--text-sub);
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 1.5px solid rgba(122, 12, 46, 0.25);
+      background: var(--pink-tint);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink-hot);
+      color: var(--burgundy);
+    }
+
+    .filter-pill.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FFF5C0;
+      box-shadow: 0 6px 14px -5px rgba(122, 12, 46, 0.5);
+    }
+
+    .search-wrap input {
+      padding: 10px 16px;
+      min-width: 240px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(122, 12, 46, 0.25);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--pink-hot);
+      box-shadow: 0 0 0 3px rgba(255, 59, 107, 0.16);
+    }
+
+    /* Video Player Box */
+    .player-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid rgba(122, 12, 46, 0.18);
+      box-shadow: var(--shadow-main);
+      padding: 24px;
+      margin-bottom: 26px;
+    }
+
+    .player-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink-soft);
+      color: var(--burgundy);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-hot);
+    }
+
+    .btn-burgundy-pink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--burgundy), var(--pink-hot));
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(122, 12, 46, 0.45);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-burgundy-pink:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #28040f;
+      border: 2px solid var(--burgundy);
+    }
+
+    .video-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .player-info {
+      margin-top: 16px;
+    }
+
+    .player-info h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--burgundy-dark);
+      margin-bottom: 4px;
+    }
+
+    .player-info p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    /* Video Playlist Cards */
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .vid-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid rgba(122, 12, 46, 0.15);
+      overflow: hidden;
+      box-shadow: 0 10px 22px -14px rgba(74, 8, 29, 0.22);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vid-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-pop);
+      border-color: var(--pink-hot);
+    }
+
+    .vid-card.active-card {
+      border: 2px solid var(--burgundy);
+      box-shadow: 0 0 0 4px rgba(255, 59, 107, 0.22);
+    }
+
+    .vid-banner {
+      height: 150px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy-mid) 60%, var(--pink-hot));
+    }
+
+    .vid-banner.slot-banner {
+      background: linear-gradient(135deg, #6d122f, #ad2652 65%, #ff6b8b);
+    }
+
+    .vid-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-yellow {
+      background: #FFF5C0;
+      color: var(--burgundy-dark);
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-glass {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .vid-banner-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .vid-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .vid-body p {
+      font-size: 0.89rem;
+      color: var(--text-sub);
+    }
+
+    .vid-btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      background: var(--burgundy);
+      color: #FFF5C0;
+      transition: background 0.16s ease;
+    }
+
+    .vid-btn:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .vid-btn.slot-btn {
+      background: var(--pink-soft);
+      color: var(--burgundy);
+    }
+
+    .vid-btn.slot-btn:hover {
+      background: #ffc2d1;
+    }
+
+    /* Drive Folder Section */
+    .folder-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid rgba(122, 12, 46, 0.16);
+      padding: 24px;
+      box-shadow: var(--shadow-main);
+      margin-bottom: 34px;
+    }
+
+    .folder-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .folder-top h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--burgundy-dark);
+    }
+
+    .folder-top p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .folder-frame {
+      width: 100%;
+      height: 340px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid rgba(122, 12, 46, 0.2);
+      background: var(--pink-tint);
+    }
+
+    .folder-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Quiz Section */
+    .quiz-section {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 2px solid rgba(122, 12, 46, 0.18);
+      box-shadow: var(--shadow-main);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-banner {
+      background: linear-gradient(135deg, var(--pink-tint), #FFFDF0);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .quiz-banner h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--burgundy-dark);
+      margin-bottom: 4px;
+    }
+
+    .quiz-banner p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .quiz-progress-box {
+      min-width: 220px;
+    }
+
+    .quiz-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    .quiz-bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      overflow: hidden;
+    }
+
+    .quiz-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy), var(--pink-hot));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .q-item-card {
+      background: #FFFDF9;
+      border: 1.5px solid rgba(122, 12, 46, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--burgundy);
+      color: #FFF5C0;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--burgundy-dark);
+    }
+
+    .q-quote {
+      margin: 0 0 14px 42px;
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      background: var(--pink-tint);
+      border-left: 4px solid var(--pink-hot);
+      color: var(--burgundy-dark);
+      font-style: italic;
+      font-size: 0.94rem;
+    }
+
+    .choices-list {
+      display: grid;
+      gap: 9px;
+      margin-left: 42px;
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(122, 12, 46, 0.14);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-size: 0.93rem;
+    }
+
+    .choice-row:hover {
+      background: var(--pink-tint);
+      border-color: var(--pink-hot);
+    }
+
+    .choice-row input[type="radio"] {
+      display: none;
+    }
+
+    .choice-letter {
+      flex-shrink: 0;
+      width: 27px;
+      height: 27px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--pink-soft);
+      color: var(--burgundy-dark);
+    }
+
+    .choice-row.picked {
+      background: #FFF5C0;
+      border-color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .choice-row.picked .choice-letter {
+      background: var(--burgundy);
+      color: #FFF5C0;
+    }
+
+    .choice-row.mark-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .choice-row.mark-correct .choice-letter {
+      background: var(--success-border);
+      color: #ffffff;
+    }
+
+    .choice-row.mark-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .choice-row.mark-wrong .choice-letter {
+      background: var(--error-border);
+      color: #ffffff;
+    }
+
+    .q-feedback {
+      display: none;
+      margin: 12px 0 0 42px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+    }
+
+    .q-feedback.show {
+      display: block;
+    }
+
+    .q-feedback.ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .q-feedback.no {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn-pink-soft {
+      border: 1.5px solid var(--burgundy);
+      background: var(--pink-soft);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .btn-pink-soft:hover {
+      background: #ffc2d1;
+    }
+
+    .quiz-score-box {
+      display: none;
+      margin-top: 22px;
+      padding: 20px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+      color: #ffffff;
+    }
+
+    .quiz-score-box.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #FFF5C0;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      color: var(--burgundy-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .opening-hero, .guide-grid, .quiz-section, .player-card, .folder-card {
+        padding: 18px 16px;
+      }
+      .q-quote, .choices-list, .q-feedback {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-logo">SMP 8</div>
+        <div class="brand-title">
+          <strong>Portal Video &amp; Kuis Kelas 8 SMP</strong>
+          <span>Terhubung Google Drive Materi Pembelajaran</span>
+        </div>
+      </a>
+
+      <nav class="mode-tabs" aria-label="Navigasi Utama">
+        <button type="button" class="mode-tab active" data-mode="all">Semua Bagian</button>
+        <button type="button" class="mode-tab" data-mode="panduan">Arahan &amp; Tujuan</button>
+        <button type="button" class="mode-tab" data-mode="video">Video &amp; Drive</button>
+        <button type="button" class="mode-tab" data-mode="kuis">Kuis 10 Soal</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="top">
+    <!-- Pembuka: Tujuan, Arahan & Panduan -->
+    <section class="opening-card" id="box-panduan">
+      <div class="opening-hero">
+        <div class="hero-tag">✨ Media Belajar Mandiri • Kelas 8 SMP</div>
+        <h1>Selamat Datang di Website Video Pembelajaran Kelas 8 SMP</h1>
+        <p>
+          Ruang belajar terpadu yang menghubungkan koleksi video pembelajaran kelas 8 SMP di Google Drive dengan latihan soal interaktif agar proses belajar lebih terarah, menyenangkan, dan mudah dipahami.
+        </p>
+        <div class="hero-actions">
+          <a href="#box-video" class="btn-light-yellow">▶ Mulai Tonton Video</a>
+          <a href="#box-kuis" class="btn-outline-pink">✍ Kerjakan 10 Soal Kuis</a>
+          <a href="https://drive.google.com/drive/folders/1rC42eksazbaKcWET0bOCpLFq3VTWEP0K" target="_blank" rel="noopener noreferrer" class="btn-outline-pink">
+            Buka Folder Google Drive ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-box">
+          <div class="guide-head">
+            <div class="guide-icon g-tujuan">🎯</div>
+            <h2>Tujuan Website</h2>
+          </div>
+          <p>
+            Menghadirkan pusat video materi kelas 8 SMP yang terhubung langsung dengan Google Drive serta dilengkapi kuis evaluasi singkat sehingga siswa dapat belajar mandiri dan mengukur pemahamannya dalam satu halaman.
+          </p>
+        </article>
+
+        <article class="guide-box">
+          <div class="guide-head">
+            <div class="guide-icon g-arahan">🧭</div>
+            <h2>Arahan Belajar</h2>
+          </div>
+          <ul>
+            <li>Siapkan buku tulis dan alat tulis sebelum memutar video.</li>
+            <li>Perhatikan konsep inti, struktur materi, dan contoh yang dijelaskan.</li>
+            <li>Ulangi bagian video yang terasa sulit sebelum melanjutkan ke soal.</li>
+            <li>Kerjakan 10 soal kuis secara jujur untuk melihat tingkat pemahamanmu.</li>
+          </ul>
+        </article>
+
+        <article class="guide-box">
+          <div class="guide-head">
+            <div class="guide-icon g-panduan">📘</div>
+            <h2>Panduan Penggunaan</h2>
+          </div>
+          <ol>
+            <li>Pilih video pada daftar atau lihat file terbaru di panel <strong>Folder Google Drive</strong>.</li>
+            <li>Gunakan tombol filter kategori atau kolom pencarian untuk menemukan materi.</li>
+            <li>Gulir ke bagian <strong>Kuis Pilihan Ganda</strong>, pilih jawaban A–D, lalu klik <strong>Periksa Jawaban</strong>.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- Video Pembelajaran & Folder Google Drive -->
+    <section id="box-video">
+      <div class="sec-head">
+        <h2>Video Pembelajaran Kelas 8 SMP</h2>
+        <p>Putar video langsung dari Google Drive atau pantau penambahan file materi terbaru di folder.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="filterPills">
+          <button type="button" class="filter-pill active" data-filter="all">Semua Video</button>
+          <button type="button" class="filter-pill" data-filter="tersedia">Tersedia di Drive</button>
+          <button type="button" class="filter-pill" data-filter="observasi">Teks Observasi</button>
+          <button type="button" class="filter-pill" data-filter="kelas8">Materi Kelas 8</button>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="videoSearch" placeholder="Cari judul video atau materi..." aria-label="Cari video" />
+        </div>
+      </div>
+
+      <div class="player-card">
+        <div class="player-bar">
+          <div class="live-chip">
+            <span class="live-dot"></span>
+            <span id="playerBadge">Terhubung Google Drive • lv_0_20261026184313.mp4</span>
+          </div>
+          <a id="openVideoTab" href="https://drive.google.com/file/d/1VJVv6r6ejnkLlflH35jiP0VMyHL0u4ur/view" target="_blank" rel="noopener noreferrer" class="btn-burgundy-pink">
+            Buka di Tab Baru ↗
+          </a>
+        </div>
+
+        <div class="video-box">
+          <iframe
+            id="driveVideoFrame"
+            src="https://drive.google.com/file/d/1VJVv6r6ejnkLlflH35jiP0VMyHL0u4ur/preview"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            title="Pemutar Video Google Drive">
+          </iframe>
+        </div>
+
+        <div class="player-info">
+          <h3 id="playerHeading">Video Pembelajaran Kelas 8 SMP — Materi 1</h3>
+          <p id="playerCaption">
+            Video pembelajaran yang tersimpan pada folder Google Drive kelas 8 SMP. Klik ikon layar penuh di sudut kanan bawah pemutar untuk tampilan lebih besar.
+          </p>
+        </div>
+      </div>
+
+      <div class="playlist-grid" id="playlistGrid"></div>
+
+      <!-- Panel Folder Google Drive -->
+      <div class="folder-card">
+        <div class="folder-top">
+          <div>
+            <h3>Folder Google Drive Video Pembelajaran Kelas 8 SMP</h3>
+            <p>Daftar file di bawah ini merujuk langsung ke folder Drive agar video baru otomatis terlihat.</p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1rC42eksazbaKcWET0bOCpLFq3VTWEP0K" target="_blank" rel="noopener noreferrer" class="btn-burgundy-pink">
+            Buka Folder di Drive ↗
+          </a>
+        </div>
+        <div class="folder-frame">
+          <iframe
+            src="https://drive.google.com/embeddedfolderview?id=1rC42eksazbaKcWET0bOCpLFq3VTWEP0K#list"
+            title="Folder Google Drive Materi Kelas 8 SMP">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kuis 10 Soal Pilihan Ganda -->
+    <section class="quiz-section" id="box-kuis">
+      <div class="quiz-banner">
+        <div>
+          <h2>Latihan Soal Pilihan Ganda (10 Soal)</h2>
+          <p>Materi: Teks Laporan Hasil Observasi • Pilih jawaban terbaik lalu klik Periksa Jawaban.</p>
+        </div>
+        <div class="quiz-progress-box">
+          <div class="quiz-progress-label">
+            <span>Terjawab: <strong id="qDoneNum">0</strong>/10</span>
+            <span id="qPctText">0%</span>
+          </div>
+          <div class="quiz-bar-track">
+            <div class="quiz-bar-fill" id="qBarFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <form id="soalForm">
+        <!-- 1 -->
+        <div class="q-item-card" data-name="s1">
+          <div class="q-head">
+            <div class="q-badge">1</div>
+            <div class="q-title">Teks laporan hasil observasi adalah teks yang berisi tentang ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s1" value="A" /><span class="choice-letter">A</span><span>Cerita pengalaman pribadi</span></label>
+            <label class="choice-row"><input type="radio" name="s1" value="B" /><span class="choice-letter">B</span><span>Hasil pengamatan terhadap suatu objek</span></label>
+            <label class="choice-row"><input type="radio" name="s1" value="C" /><span class="choice-letter">C</span><span>Pendapat seseorang tentang masalah</span></label>
+            <label class="choice-row"><input type="radio" name="s1" value="D" /><span class="choice-letter">D</span><span>Cerita khayalan penulis</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s1"></div>
+        </div>
+
+        <!-- 2 -->
+        <div class="q-item-card" data-name="s2">
+          <div class="q-head">
+            <div class="q-badge">2</div>
+            <div class="q-title">Tujuan utama teks laporan hasil observasi adalah ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s2" value="A" /><span class="choice-letter">A</span><span>Menghibur pembaca</span></label>
+            <label class="choice-row"><input type="radio" name="s2" value="B" /><span class="choice-letter">B</span><span>Menceritakan pengalaman</span></label>
+            <label class="choice-row"><input type="radio" name="s2" value="C" /><span class="choice-letter">C</span><span>Memberikan informasi berdasarkan fakta</span></label>
+            <label class="choice-row"><input type="radio" name="s2" value="D" /><span class="choice-letter">D</span><span>Mengajak pembaca membeli sesuatu</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s2"></div>
+        </div>
+
+        <!-- 3 -->
+        <div class="q-item-card" data-name="s3">
+          <div class="q-head">
+            <div class="q-badge">3</div>
+            <div class="q-title">Berikut yang termasuk objek observasi adalah ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s3" value="A" /><span class="choice-letter">A</span><span>Hewan, tumbuhan, dan lingkungan</span></label>
+            <label class="choice-row"><input type="radio" name="s3" value="B" /><span class="choice-letter">B</span><span>Mimpi dan khayalan</span></label>
+            <label class="choice-row"><input type="radio" name="s3" value="C" /><span class="choice-letter">C</span><span>Cerita rakyat</span></label>
+            <label class="choice-row"><input type="radio" name="s3" value="D" /><span class="choice-letter">D</span><span>Pengalaman liburan</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s3"></div>
+        </div>
+
+        <!-- 4 -->
+        <div class="q-item-card" data-name="s4">
+          <div class="q-head">
+            <div class="q-badge">4</div>
+            <div class="q-title">Struktur teks laporan hasil observasi yang berisi pengenalan atau gambaran umum objek disebut ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s4" value="A" /><span class="choice-letter">A</span><span>Deskripsi manfaat</span></label>
+            <label class="choice-row"><input type="radio" name="s4" value="B" /><span class="choice-letter">B</span><span>Simpulan</span></label>
+            <label class="choice-row"><input type="radio" name="s4" value="C" /><span class="choice-letter">C</span><span>Pernyataan umum</span></label>
+            <label class="choice-row"><input type="radio" name="s4" value="D" /><span class="choice-letter">D</span><span>Orientasi</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s4"></div>
+        </div>
+
+        <!-- 5 -->
+        <div class="q-item-card" data-name="s5">
+          <div class="q-head">
+            <div class="q-badge">5</div>
+            <div class="q-title">Bahasa yang digunakan dalam teks laporan hasil observasi sebaiknya ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s5" value="A" /><span class="choice-letter">A</span><span>Berlebihan dan tidak jelas</span></label>
+            <label class="choice-row"><input type="radio" name="s5" value="B" /><span class="choice-letter">B</span><span>Baku, jelas, dan objektif</span></label>
+            <label class="choice-row"><input type="radio" name="s5" value="C" /><span class="choice-letter">C</span><span>Santai dan penuh candaan</span></label>
+            <label class="choice-row"><input type="radio" name="s5" value="D" /><span class="choice-letter">D</span><span>Mengandung banyak khayalan</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s5"></div>
+        </div>
+
+        <!-- 6 -->
+        <div class="q-item-card" data-name="s6">
+          <div class="q-head">
+            <div class="q-badge">6</div>
+            <div class="q-title">Perhatikan kalimat berikut! Kalimat tersebut termasuk bagian ....</div>
+          </div>
+          <div class="q-quote">"Kucing merupakan hewan mamalia yang banyak dipelihara manusia."</div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s6" value="A" /><span class="choice-letter">A</span><span>Pernyataan umum</span></label>
+            <label class="choice-row"><input type="radio" name="s6" value="B" /><span class="choice-letter">B</span><span>Deskripsi manfaat</span></label>
+            <label class="choice-row"><input type="radio" name="s6" value="C" /><span class="choice-letter">C</span><span>Penutup cerita</span></label>
+            <label class="choice-row"><input type="radio" name="s6" value="D" /><span class="choice-letter">D</span><span>Kesimpulan pribadi</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s6"></div>
+        </div>
+
+        <!-- 7 -->
+        <div class="q-item-card" data-name="s7">
+          <div class="q-head">
+            <div class="q-badge">7</div>
+            <div class="q-title">Salah satu ciri teks laporan hasil observasi adalah ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s7" value="A" /><span class="choice-letter">A</span><span>Bersifat objektif</span></label>
+            <label class="choice-row"><input type="radio" name="s7" value="B" /><span class="choice-letter">B</span><span>Berisi cerita fiksi</span></label>
+            <label class="choice-row"><input type="radio" name="s7" value="C" /><span class="choice-letter">C</span><span>Mengutamakan pendapat pribadi</span></label>
+            <label class="choice-row"><input type="radio" name="s7" value="D" /><span class="choice-letter">D</span><span>Mengandung konflik tokoh</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s7"></div>
+        </div>
+
+        <!-- 8 -->
+        <div class="q-item-card" data-name="s8">
+          <div class="q-head">
+            <div class="q-badge">8</div>
+            <div class="q-title">Berikut contoh kalimat fakta adalah ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s8" value="A" /><span class="choice-letter">A</span><span>Bunga mawar adalah bunga paling cantik.</span></label>
+            <label class="choice-row"><input type="radio" name="s8" value="B" /><span class="choice-letter">B</span><span>Menurut saya, kucing sangat lucu.</span></label>
+            <label class="choice-row"><input type="radio" name="s8" value="C" /><span class="choice-letter">C</span><span>Pohon mangga memiliki batang berkayu.</span></label>
+            <label class="choice-row"><input type="radio" name="s8" value="D" /><span class="choice-letter">D</span><span>Semua orang pasti menyukai bunga.</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s8"></div>
+        </div>
+
+        <!-- 9 -->
+        <div class="q-item-card" data-name="s9">
+          <div class="q-head">
+            <div class="q-badge">9</div>
+            <div class="q-title">Bagian deskripsi manfaat dalam teks laporan hasil observasi berisi ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s9" value="A" /><span class="choice-letter">A</span><span>Penjelasan manfaat objek yang diamati</span></label>
+            <label class="choice-row"><input type="radio" name="s9" value="B" /><span class="choice-letter">B</span><span>Cerita awal pengamatan</span></label>
+            <label class="choice-row"><input type="radio" name="s9" value="C" /><span class="choice-letter">C</span><span>Pendapat pribadi penulis</span></label>
+            <label class="choice-row"><input type="radio" name="s9" value="D" /><span class="choice-letter">D</span><span>Konflik yang terjadi pada objek</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s9"></div>
+        </div>
+
+        <!-- 10 -->
+        <div class="q-item-card" data-name="s10">
+          <div class="q-head">
+            <div class="q-badge">10</div>
+            <div class="q-title">Sebelum menulis teks laporan hasil observasi, hal pertama yang perlu dilakukan adalah ....</div>
+          </div>
+          <div class="choices-list">
+            <label class="choice-row"><input type="radio" name="s10" value="A" /><span class="choice-letter">A</span><span>Membuat kesimpulan</span></label>
+            <label class="choice-row"><input type="radio" name="s10" value="B" /><span class="choice-letter">B</span><span>Menentukan objek yang akan diamati</span></label>
+            <label class="choice-row"><input type="radio" name="s10" value="C" /><span class="choice-letter">C</span><span>Menentukan tokoh cerita</span></label>
+            <label class="choice-row"><input type="radio" name="s10" value="D" /><span class="choice-letter">D</span><span>Membuat cerita khayalan</span></label>
+          </div>
+          <div class="q-feedback" id="fb-s10"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-burgundy-pink" id="checkQuizBtn">Periksa Jawaban</button>
+          <button type="button" class="btn-pink-soft" id="resetQuizBtn">Ulangi Kuis</button>
+        </div>
+      </form>
+
+      <div class="quiz-score-box" id="quizScoreBox" aria-live="polite">
+        <div class="score-big" id="scoreSummary">Skor: 0 / 100</div>
+        <p id="scoreMessage"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Portal Video Pembelajaran &amp; Kuis Kelas 8 SMP • Kuning • Burgundy • Pink
+  </footer>
+
+  <script>
+    const FOLDER_LINK = "https://drive.google.com/drive/folders/1rC42eksazbaKcWET0bOCpLFq3VTWEP0K";
+
+    const videos = [
+      {
+        id: "v1",
+        fileId: "1VJVv6r6ejnkLlflH35jiP0VMyHL0u4ur",
+        label: "Video 01 • Tersedia",
+        status: "Di Folder Drive",
+        cats: "tersedia kelas8",
+        title: "Video Pembelajaran Kelas 8 SMP — Materi 1",
+        fileName: "lv_0_20261026184313.mp4",
+        desc: "Video pembelajaran yang sudah tersimpan di Google Drive. Klik tombol putar untuk menonton langsung di layar pemutar.",
+        ready: true
+      },
+      {
+        id: "v2",
+        fileId: "",
+        label: "Materi Kelas 8 • 02",
+        status: "Slot Drive",
+        cats: "observasi kelas8",
+        title: "Struktur & Ciri Teks Laporan Hasil Observasi",
+        fileName: "Tersedia di Folder Drive",
+        desc: "Penjelasan bagian pernyataan umum, deskripsi bagian, deskripsi manfaat, serta kaidah kebahasaan.",
+        ready: false
+      },
+      {
+        id: "v3",
+        fileId: "",
+        label: "Materi Kelas 8 • 03",
+        status: "Slot Drive",
+        cats: "observasi kelas8",
+        title: "Membedakan Fakta dan Opini dalam Observasi",
+        fileName: "Tersedia di Folder Drive",
+        desc: "Latihan mengenali kalimat fakta objektif dan opini subjektif pada teks laporan hasil observasi.",
+        ready: false
+      },
+      {
+        id: "v4",
+        fileId: "",
+        label: "Materi Kelas 8 • 04",
+        status: "Slot Drive",
+        cats: "kelas8",
+        title: "Langkah Menyusun Teks Laporan Hasil Observasi",
+        fileName: "Tersedia di Folder Drive",
+        desc: "Panduan praktis mulai dari menentukan objek pengamatan hingga menyusun laporan utuh.",
+        ready: false
+      }
+    ];
+
+    let currentVidId = "v1";
+    let currentFilter = "all";
+
+    const playlistGrid = document.getElementById("playlistGrid");
+    const driveVideoFrame = document.getElementById("driveVideoFrame");
+    const playerHeading = document.getElementById("playerHeading");
+    const playerCaption = document.getElementById("playerCaption");
+    const playerBadge = document.getElementById("playerBadge");
+    const openVideoTab = document.getElementById("openVideoTab");
+    const videoSearch = document.getElementById("videoSearch");
+
+    function selectVideo(item) {
+      currentVidId = item.id;
+      if (item.ready && item.fileId) {
+        driveVideoFrame.src = `https://drive.google.com/file/d/${item.fileId}/preview`;
+        openVideoTab.href = `https://drive.google.com/file/d/${item.fileId}/view`;
+        playerBadge.textContent = `Terhubung Google Drive • ${item.fileName}`;
+        playerHeading.textContent = item.title;
+        playerCaption.textContent = item.desc;
+      } else {
+        window.open(FOLDER_LINK, "_blank", "noopener,noreferrer");
+      }
+      renderPlaylist();
+      document.getElementById("box-video").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderPlaylist() {
+      const q = videoSearch.value.trim().toLowerCase();
+      playlistGrid.innerHTML = "";
+
+      const list = videos.filter((v) => {
+        const okCat = currentFilter === "all" || v.cats.includes(currentFilter);
+        const okSearch =
+          v.title.toLowerCase().includes(q) ||
+          v.desc.toLowerCase().includes(q) ||
+          v.label.toLowerCase().includes(q);
+        return okCat && okSearch;
+      });
+
+      if (!list.length) {
+        playlistGrid.innerHTML = `<p style="font-weight:700;color:var(--burgundy-dark);">Video tidak ditemukan.</p>`;
+        return;
+      }
+
+      list.forEach((v) => {
+        const card = document.createElement("article");
+        card.className = `vid-card ${v.id === currentVidId ? "active-card" : ""}`;
+        card.innerHTML = `
+          <div class="vid-banner ${v.ready ? "" : "slot-banner"}">
+            <div class="vid-badges">
+              <span class="badge-yellow">${v.label}</span>
+              <span class="badge-glass">${v.status}</span>
+            </div>
+            <div class="vid-banner-title">${v.title}</div>
+          </div>
+          <div class="vid-body">
+            <p>${v.desc}</p>
+            <button type="button" class="vid-btn ${v.ready ? "" : "slot-btn"}">
+              ${v.ready ? "▶ Putar di Pemutar Utama" : "📂 Buka Folder Google Drive"}
+            </button>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => selectVideo(v));
+        playlistGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#filterPills .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterPills .filter-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderPlaylist();
+      });
+    });
+
+    videoSearch.addEventListener("input", renderPlaylist);
+
+    // Mode Tabs (Burgundy & Pink)
+    const boxPanduan = document.getElementById("box-panduan");
+    const boxVideo = document.getElementById("box-video");
+    const boxKuis = document.getElementById("box-kuis");
+
+    document.querySelectorAll(".mode-tabs .mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tabs .mode-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const mode = tab.dataset.mode;
+
+        boxPanduan.classList.toggle("is-hidden", mode !== "all" && mode !== "panduan");
+        boxVideo.classList.toggle("is-hidden", mode !== "all" && mode !== "video");
+        boxKuis.classList.toggle("is-hidden", mode !== "all" && mode !== "kuis");
+      });
+    });
+
+    // Kuis 10 Soal
+    const kunciJawaban = {
+      s1: { ans: "B", bahas: "Teks laporan hasil observasi berisi hasil pengamatan langsung terhadap suatu objek secara faktual." },
+      s2: { ans: "C", bahas: "Tujuan utamanya adalah memberikan informasi yang akurat berdasarkan fakta." },
+      s3: { ans: "A", bahas: "Objek observasi bersifat konkret/nyata, seperti hewan, tumbuhan, dan lingkungan." },
+      s4: { ans: "C", bahas: "Pernyataan umum memuat gambaran awal atau klasifikasi umum objek." },
+      s5: { ans: "B", bahas: "Bahasa yang digunakan bersifat baku, jelas, lugas, dan objektif." },
+      s6: { ans: "A", bahas: "Kalimat klasifikasi/definisi seperti ini termasuk bagian pernyataan umum." },
+      s7: { ans: "A", bahas: "Teks laporan hasil observasi bersifat objektif sesuai keadaan sebenarnya." },
+      s8: { ans: "C", bahas: "Batang pohon mangga yang berkayu adalah fakta yang dapat diamati dan dibuktikan." },
+      s9: { ans: "A", bahas: "Deskripsi manfaat menjelaskan fungsi atau kegunaan objek yang diamati." },
+      s10: { ans: "B", bahas: "Langkah awal sebelum menulis adalah menentukan objek yang akan diamati." }
+    };
+
+    const soalForm = document.getElementById("soalForm");
+    const qDoneNum = document.getElementById("qDoneNum");
+    const qPctText = document.getElementById("qPctText");
+    const qBarFill = document.getElementById("qBarFill");
+    const quizScoreBox = document.getElementById("quizScoreBox");
+
+    function updateQuizProgress() {
+      const total = Object.keys(kunciJawaban).length;
+      let done = 0;
+
+      for (const name of Object.keys(kunciJawaban)) {
+        const picked = soalForm.querySelector(`input[name="${name}"]:checked`);
+        const card = soalForm.querySelector(`.q-item-card[data-name="${name}"]`);
+        card.querySelectorAll(".choice-row").forEach((row) => {
+          row.classList.toggle("picked", row.querySelector("input").checked);
+        });
+        if (picked) done++;
+      }
+
+      const pct = Math.round((done / total) * 100);
+      qDoneNum.textContent = done;
+      qPctText.textContent = `${pct}%`;
+      qBarFill.style.width = `${pct}%`;
+    }
+
+    soalForm.addEventListener("change", updateQuizProgress);
+
+    document.getElementById("checkQuizBtn").addEventListener("click", () => {
+      const total = Object.keys(kunciJawaban).length;
+      let benar = 0;
+
+      for (const [name, info] of Object.entries(kunciJawaban)) {
+        const card = soalForm.querySelector(`.q-item-card[data-name="${name}"]`);
+        const picked = soalForm.querySelector(`input[name="${name}"]:checked`);
+        const fb = document.getElementById(`fb-${name}`);
+
+        card.querySelectorAll(".choice-row").forEach((row) => {
+          row.classList.remove("mark-correct", "mark-wrong");
+          const val = row.querySelector("input").value;
+          if (val === info.ans) {
+            row.classList.add("mark-correct");
+          } else if (picked && picked.value === val) {
+            row.classList.add("mark-wrong");
+          }
+        });
+
+        fb.className = "q-feedback show";
+        if (picked && picked.value === info.ans) {
+          benar++;
+          fb.classList.add("ok");
+          fb.innerHTML = `<strong>Benar (${info.ans}).</strong> ${info.bahas}`;
+        } else {
+          const jawabKamu = picked ? picked.value : "Belum dijawab";
+          fb.classList.add("no");
+          fb.innerHTML = `<strong>Kurang tepat</strong> (jawabanmu: ${jawabKamu}) • Kunci: <strong>${info.ans}</strong>. ${info.bahas}`;
+        }
+      }
+
+      const nilai = Math.round((benar / total) * 100);
+      document.getElementById("scoreSummary").textContent = `Nilai Kamu: ${nilai} / 100 (${benar}/${total} Benar)`;
+      document.getElementById("scoreMessage").textContent =
+        nilai >= 80
+          ? "Hebat! Pemahamanmu tentang teks laporan hasil observasi sudah sangat baik."
+          : "Bagus! Periksa kembali pembahasan pada soal yang masih keliru lalu coba ulangi kuis.";
+
+      quizScoreBox.classList.add("show");
+      quizScoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      soalForm.reset();
+      soalForm.querySelectorAll(".choice-row").forEach((row) => {
+        row.classList.remove("picked", "mark-correct", "mark-wrong");
+      });
+      soalForm.querySelectorAll(".q-feedback").forEach((fb) => {
+        fb.className = "q-feedback";
+        fb.innerHTML = "";
+      });
+      quizScoreBox.classList.remove("show");
+      updateQuizProgress();
+    });
+
+    renderPlaylist();
+  </script>
+</body>
+</html>
